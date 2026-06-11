@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>How it works: method and data | eMANDEVAL Future</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0E3E36" />
+  <meta name="description" content="The data, model and calculations behind the eMANDEVAL Future vaccine mandate decision aid, in plain language with the detail a level down." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .doc { max-width: 860px; }
+    .doc h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 8px; }
+    .doc h2 { font-size: 1.4rem; margin: 36px 0 10px; }
+    .doc h3 { font-size: 1.1rem; margin: 22px 0 6px; }
+    .doc p, .doc li { color: var(--ink-soft); max-width: 68ch; }
+    .doc .lead { font-size: 1.16rem; color: var(--ink); }
+    .back { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 24px; font-weight: 600; text-decoration: none; }
+    .doc table { width: 100%; border-collapse: collapse; margin: 12px 0 6px; font-size: .92rem; font-variant-numeric: tabular-nums; }
+    .doc caption { text-align: left; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    .doc th, .doc td { border: 1px solid var(--line); padding: 8px 10px; text-align: right; }
+    .doc th[scope="row"], .doc td:first-child { text-align: left; }
+    .doc thead th { background: var(--primary); color: #fff; }
+    .note-box { background: var(--primary-tint); border-radius: var(--r-md); padding: 16px 18px; margin: 18px 0; }
+    .note-box p { color: var(--ink); margin: 0; }
+  </style>
+</head>
+<body data-text="m">
+  <a class="skip-link" href="#doc-main">Skip to main content</a>
+  <header class="masthead" role="banner">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="index.html" aria-label="eMANDEVAL Future, back to the tool">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="38" height="38" focusable="false">
+            <rect x="1" y="1" width="38" height="38" rx="10" fill="var(--primary)"/>
+            <path d="M20 9.5l8 3.4v6.1c0 5.2-3.4 9-8 10.5c-4.6-1.5-8-5.3-8-10.5v-6.1z" fill="none" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/>
+            <path d="M16 20.2l2.7 2.7L25 16.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text"><span class="brand-name">eMANDEVAL Future</span><span class="brand-tag">Method and data</span></span>
+      </a>
+    </div>
+  </header>
+
+  <main id="doc-main" class="band" tabindex="-1">
+    <div class="wrap doc">
+      <a class="back" href="index.html"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Back to the tool</a>
+
+      <h1>How it works</h1>
+      <p class="lead">This page explains where the numbers come from. It starts in plain language, then gives the detail a level down for analysts who want it.</p>
+
+      <h2>In one paragraph</h2>
+      <p>People in Australia, France and Italy answered a survey in which they chose between different vaccine mandate designs and the option of no mandate. A statistical model uses those choices to estimate how likely a person is to support any given design. The tool combines that support estimate with an assumption about lives saved, a money value for each life saved, and any costs you enter, to show benefits, costs and how they compare.</p>
+
+      <h2>Public support</h2>
+      <p>Support is estimated with a mixed logit model, a standard method for choice data. For each design the model works out the chance that a person prefers the mandate to no mandate, then averages that chance across 1,000 simulated people drawn from the estimated preference spread. The same fixed set of draws is used every time, so the support figure for a given design is always the same and results are reproducible.</p>
+      <p>The percentage is an estimate of acceptability from a survey. It is not a forecast of real world behaviour, compliance or political feasibility. Treat it as one piece of evidence among several.</p>
+
+      <h3>Average preference weights used</h3>
+      <p>The model adds up preference weights for each design feature. Positive weights raise support, negative weights lower it. The reference design is high risk workers only, medical exemptions only, and lifting at 50 percent. The table shows the average weights. The model also carries a spread around each weight, which is what the 1,000 draws represent.</p>
+
+      <table>
+        <caption>Average preference weights, by country and outbreak situation</caption>
+        <thead>
+          <tr><th scope="col">Feature</th><th scope="col">AU mild</th><th scope="col">AU severe</th><th scope="col">FR mild</th><th scope="col">FR severe</th><th scope="col">IT mild</th><th scope="col">IT severe</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Mandate is on offer</td><td>0.464</td><td>0.535</td><td>0.899</td><td>0.884</td><td>0.625</td><td>0.799</td></tr>
+          <tr><td>Cover everyone</td><td>-0.319</td><td>0.190</td><td>-0.160</td><td>-0.019</td><td>-0.276</td><td>0.174</td></tr>
+          <tr><td>Add religious exemptions</td><td>-0.157</td><td>-0.181</td><td>-0.121</td><td>-0.192</td><td>-0.176</td><td>-0.178</td></tr>
+          <tr><td>Add personal belief exemptions</td><td>-0.267</td><td>-0.305</td><td>-0.124</td><td>-0.247</td><td>-0.289</td><td>-0.207</td></tr>
+          <tr><td>Lift at 70 percent</td><td>0.171</td><td>0.371</td><td>0.232</td><td>0.267</td><td>0.185</td><td>0.305</td></tr>
+          <tr><td>Lift at 90 percent</td><td>0.158</td><td>0.398</td><td>0.264</td><td>0.398</td><td>0.148</td><td>0.515</td></tr>
+          <tr><td>Each life saved per 100,000</td><td>0.072</td><td>0.079</td><td>0.049</td><td>0.052</td><td>0.039</td><td>0.045</td></tr>
+        </tbody>
+      </table>
+      <p>Reading example: in Australia under a severe outbreak, covering everyone has a positive weight (0.190), so it raises support, while in a mild situation the same choice has a negative weight (-0.319) and lowers it. This matches the intuition that broad mandates are easier to accept when the threat is higher.</p>
+
+      <h2>Lives saved and money value</h2>
+      <p>You set how many lives are saved for every 100,000 people. The tool scales that up to the population you choose. For example, 25 lives per 100,000 across one million people is 250 lives. That total is multiplied by the money value you give to each life saved to get the health benefit in money terms.</p>
+      <div class="note-box"><p>The survey covered 10 to 40 lives saved per 100,000. If you choose a value outside that range, the tool shows a clear extrapolation warning, because the model is being used beyond the data it was built on.</p></div>
+      <p>Four ways to value a life saved are offered: the value of a statistical life, the value of a life year, a value per quality adjusted life year, and health system savings per life. Pick the one that matches your guidance. The other health effects shown, hospital admissions, intensive care admissions and working days, are rough conversions from lives saved and are reported separately. They are not added to the money value, to avoid double counting.</p>
+
+      <h2>Costs and the ratio</h2>
+      <p>Costs are optional. If you enter them, the tool sums six categories: digital systems, public information, enforcement, monitoring and compensation, administration, and other costs. Net benefit is the health benefit minus total cost. The benefit to cost ratio is the health benefit divided by total cost. A ratio above 1 means benefits are larger than costs under your assumptions.</p>
+      <p>The typical costs button fills these fields with indicative figures scaled to your population, time period and outbreak situation. They are starting points, not official estimates, and should be replaced with country guidance before any formal use.</p>
+
+      <h3>Indicative cost figures, per one million people per year</h3>
+      <table>
+        <caption>Indicative annual costs before scaling, in local currency</caption>
+        <thead><tr><th scope="col">Category</th><th scope="col">Australia</th><th scope="col">France</th><th scope="col">Italy</th></tr></thead>
+        <tbody>
+          <tr><td>Digital systems</td><td>1,200,000</td><td>1,000,000</td><td>900,000</td></tr>
+          <tr><td>Public information</td><td>800,000</td><td>700,000</td><td>600,000</td></tr>
+          <tr><td>Enforcement</td><td>1,800,000</td><td>1,500,000</td><td>1,400,000</td></tr>
+          <tr><td>Monitoring and compensation</td><td>2,200,000</td><td>1,800,000</td><td>1,600,000</td></tr>
+          <tr><td>Administration</td><td>800,000</td><td>700,000</td><td>600,000</td></tr>
+          <tr><td>Other</td><td>500,000</td><td>400,000</td><td>400,000</td></tr>
+        </tbody>
+      </table>
+      <p>These figures are multiplied by your population in millions, by the number of years, and by an outbreak factor of 0.8 for a mild situation or 1.3 for a severe outbreak.</p>
+
+      <h2>What people trade off, in lives saved</h2>
+      <p>The lives saved equivalents chart converts each design choice into the number of lives saved per 100,000 that would leave people feeling the same about the mandate. A positive value means the choice makes the mandate harder to accept. A negative value means it makes the mandate easier to accept. It is a way of putting design preferences on the same scale as the health benefit.</p>
+
+      <h2>What this tool does not do</h2>
+      <p>It does not decide whether a mandate is right. It does not capture fairness across groups, legal questions, enforcement practicality, trust, or politics. Those need separate judgement and stakeholder input. The figures are a structured starting point for discussion, not an answer.</p>
+
+      <h2>Version</h2>
+      <p>eMANDEVAL Future version 4.1.0. The calculation engine is carried over unchanged from the earlier validated version. The interface, accessibility features and exports are new.</p>
+
+      <a class="back" href="index.html" style="margin-top:24px"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Back to the tool</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>eMANDEVAL Future</strong>, version 4.1.0. A decision support tool, not a substitute for legal, ethical or political judgement.</p>
+      <p class="footer-credit">Developed by Mesfin Genie, Newcastle Business School, University of Newcastle, Australia. Questions: <a href="mailto:mesfin.genie@newcastle.edu.au">mesfin.genie@newcastle.edu.au</a></p>
+      <p class="footer-rights">&copy; 2026 Mesfin Genie. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
